@@ -46,6 +46,16 @@ Surveys all apps and services across a miren cluster and produces a structured h
 
 Reports include: cluster overview, app-by-app breakdown, sandbox status, diagnostics summary, and prioritized recommendations.
 
+#### `app-setup`
+
+Analyzes application source code to discover requirements and walks you through setting up the app on Miren. It detects your stack, environment variables, databases, and external services, then interactively guides you through `miren init`, `.miren/app.toml` generation, and env var configuration. Invoke by asking:
+
+- "Help me set up this app on miren"
+- "What does this app need to run?"
+- "I want to onboard this project to miren"
+
+Covers: stack detection, env var discovery, database setup (using `/miren/data/local`), service definitions, build config, and post-import commands.
+
 #### `app-health`
 
 Deep inspection of a single miren app. Defaults to the app miren resolves from your current directory. Invoke by asking:
