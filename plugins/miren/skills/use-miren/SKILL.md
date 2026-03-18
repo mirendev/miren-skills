@@ -15,7 +15,7 @@ Before any operation, verify context:
 
 ```bash
 command -v miren          # CLI installed
-miren --version           # check CLI version
+miren version           # check CLI version
 ```
 
 If the CLI is missing, guide the user to install it.
@@ -44,6 +44,16 @@ miren logs -a myapp -C garden --lines 50
 ```
 
 If the user doesn't specify a cluster, omit `-C` to use the default.
+
+## Specialized agents
+
+For complex workflows, delegate to a specialized agent using the Agent tool. Match the user's intent to the right agent:
+
+- **app-setup** (`agents/app-setup.md`): Use when the user wants to set up a new app, onboard an existing project to miren, or understand what an application needs to run. This agent analyzes source code for env vars, databases, services, and walks the user through configuration.
+- **app-health** (`agents/app-health.md`): Use when the user asks about a specific app's health, status, logs, or issues.
+- **cluster-health** (`agents/cluster-health.md`): Use when the user asks about overall cluster health, all apps status, or wants a system-wide overview.
+
+When the user's request matches one of these agents, invoke it with the Agent tool rather than handling it directly.
 
 ## Execution rules
 
