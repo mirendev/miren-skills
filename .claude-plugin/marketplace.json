@@ -1,0 +1,12 @@
+{
+  "name": "miren-skills",
+  "owner": {
+    "name": "mirendev"
+  },
+  "plugins": [
+    {
+      "name": "miren",
+      "source": "./plugins/miren"
+    }
+  ]
+}
