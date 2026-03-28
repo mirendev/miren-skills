@@ -13,7 +13,7 @@ Add the marketplace in Claude Code:
 Then install the plugin:
 
 ```
-/plugin install miren@miren-skills
+/plugin install miren@miren
 ```
 
 ### Local development
