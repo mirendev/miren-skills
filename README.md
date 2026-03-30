@@ -2,19 +2,83 @@
 
 Skills and agents for managing your miren infrastructure. Supports multiple AI coding agents via the [Agent Skills](https://agentskills.io) standard.
 
-## Supported Agents
+## Installation
 
-| Agent | Installation |
-|-------|-------------|
-| **Claude Code** | `/plugin marketplace add mirendev/miren-skills` then `/plugin install miren@miren` |
-| **Codex CLI** | Clone this repo and point `~/.codex/skills/` at `.agents/skills/`, or copy skills into your project's `.agents/skills/` |
-| **Amp** | `skill: add` from this repo's URL, or copy `.agents/skills/` into your project |
-| **OpenCode** | Copy `AGENTS.md` to your project root as `opencode.md` |
+### Claude Code
 
-### Local development (Claude Code)
+Add the marketplace and install the plugin:
+
+```
+/plugin marketplace add mirendev/miren-skills
+/plugin install miren@miren
+```
+
+For local development:
 
 ```bash
-claude --plugin-dir /path/to/skills
+claude --plugin-dir /path/to/miren-skills
+```
+
+### Codex CLI
+
+Install the skills globally:
+
+```bash
+mkdir -p ~/.agents/skills
+cp -r /path/to/miren-skills/.agents/skills/* ~/.agents/skills/
+```
+
+Or add to a specific project:
+
+```bash
+mkdir -p .agents/skills
+cp -r /path/to/miren-skills/.agents/skills/* .agents/skills/
+```
+
+### Amp
+
+Install via the command palette (`Ctrl+O` in CLI, `Cmd+Shift+P` in VS Code):
+
+```
+skill: add https://github.com/mirendev/miren-skills
+```
+
+Or copy skills into your project:
+
+```bash
+mkdir -p .agents/skills
+cp -r /path/to/miren-skills/.agents/skills/* .agents/skills/
+```
+
+### Pi
+
+Install as a package:
+
+```bash
+pi install git:github.com/mirendev/miren-skills
+```
+
+Or copy skills into your project:
+
+```bash
+mkdir -p .pi/skills
+cp -r /path/to/miren-skills/.agents/skills/* .pi/skills/
+```
+
+### OpenCode
+
+Copy skills into your project:
+
+```bash
+mkdir -p .opencode/skills
+cp -r /path/to/miren-skills/.agents/skills/* .opencode/skills/
+```
+
+Or install globally:
+
+```bash
+mkdir -p ~/.config/opencode/skills
+cp -r /path/to/miren-skills/.agents/skills/* ~/.config/opencode/skills/
 ```
 
 ## What's included
@@ -64,7 +128,7 @@ Reports include: app status, service states, deployment history, log analysis, d
 ## Directory Structure
 
 ```
-.agents/skills/                    # Agent Skills standard (Codex, Amp)
+.agents/skills/                    # Agent Skills standard (Codex, Amp, Pi, OpenCode)
   use-miren/SKILL.md              #   -> symlink to plugins/miren/skills/use-miren/SKILL.md
   app-setup/SKILL.md              #   -> symlink to plugins/miren/agents/app-setup.md
   app-health/SKILL.md             #   -> symlink to plugins/miren/agents/app-health.md
