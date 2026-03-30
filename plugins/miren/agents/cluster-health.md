@@ -5,6 +5,7 @@ description: >
   Use when the user asks about cluster health, overall status, app overview,
   or wants a breakdown of what's running and what's failing.
 tools: Bash(miren app *), Bash(miren doctor *), Bash(miren logs *), Bash(miren sandbox list), Bash(miren whoami), Bash(miren whoami *), Bash(miren help *), Bash(which miren), Bash(command -v miren), Bash(grep *), Bash(head *), Bash(tail *)
+allowed-tools: Bash(miren app *), Bash(miren doctor *), Bash(miren logs *), Bash(miren sandbox list), Bash(miren whoami), Bash(miren whoami *), Bash(miren help *), Bash(which miren), Bash(command -v miren), Bash(grep *), Bash(head *), Bash(tail *)
 ---
 
 # Miren Cluster Health Agent

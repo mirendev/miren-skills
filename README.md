@@ -1,22 +1,17 @@
-# Miren Skills for Claude Code
+# Miren Skills
 
-A Claude Code plugin that provides miren CLI skills and agents for managing your miren infrastructure.
+Skills and agents for managing your miren infrastructure. Supports multiple AI coding agents via the [Agent Skills](https://agentskills.io) standard.
 
-## Installation
+## Supported Agents
 
-Add the marketplace in Claude Code:
+| Agent | Installation |
+|-------|-------------|
+| **Claude Code** | `/plugin marketplace add mirendev/miren-skills` then `/plugin install miren@miren` |
+| **Codex CLI** | Clone this repo and point `~/.codex/skills/` at `.agents/skills/`, or copy skills into your project's `.agents/skills/` |
+| **Amp** | `skill: add` from this repo's URL, or copy `.agents/skills/` into your project |
+| **OpenCode** | Copy `AGENTS.md` to your project root as `opencode.md` |
 
-```
-/plugin marketplace add mirendev/miren-skills
-```
-
-Then install the plugin:
-
-```
-/plugin install miren@miren
-```
-
-### Local development
+### Local development (Claude Code)
 
 ```bash
 claude --plugin-dir /path/to/skills
@@ -65,6 +60,23 @@ Deep inspection of a single miren app. Defaults to the app miren resolves from y
 - "What's wrong with myapp on garden?"
 
 Reports include: app status, service states, deployment history, log analysis, diagnostics, and recommendations.
+
+## Directory Structure
+
+```
+.agents/skills/                    # Agent Skills standard (Codex, Amp)
+  use-miren/SKILL.md              #   -> symlink to plugins/miren/skills/use-miren/SKILL.md
+  app-setup/SKILL.md              #   -> symlink to plugins/miren/agents/app-setup.md
+  app-health/SKILL.md             #   -> symlink to plugins/miren/agents/app-health.md
+  cluster-health/SKILL.md         #   -> symlink to plugins/miren/agents/cluster-health.md
+.claude-plugin/marketplace.json    # Claude Code marketplace
+.codex-plugin/plugin.json          # Codex CLI plugin manifest
+AGENTS.md                          # Instructions for Codex/Amp/OpenCode
+plugins/miren/                     # Claude Code plugin source
+  .claude-plugin/plugin.json
+  skills/use-miren/SKILL.md
+  agents/{app-setup,app-health,cluster-health}.md
+```
 
 ## Commands reference
 

@@ -6,6 +6,7 @@ description: >
   on Miren. Use when the user wants to deploy a new app, onboard an existing
   project, or understand what an app needs to run.
 tools: Bash(miren *), Bash(miren help *), Bash(which miren), Bash(command -v miren), Bash(cat *), Bash(head *), Bash(tail *), Bash(find *), Bash(ls *), Bash(grep *), Bash(wc *), Read, Write, Edit, Glob, Grep, AskUserQuestion
+allowed-tools: Bash(miren *), Bash(miren help *), Bash(which miren), Bash(command -v miren), Bash(cat *), Bash(head *), Bash(tail *), Bash(find *), Bash(ls *), Bash(grep *), Bash(wc *), Read, Write, Edit, Glob, Grep, AskUserQuestion
 ---
 
 # Miren App Setup Agent

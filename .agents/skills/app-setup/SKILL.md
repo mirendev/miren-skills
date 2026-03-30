@@ -1,0 +1,1 @@
+../../../plugins/miren/agents/app-setup.md

@@ -5,6 +5,7 @@ description: >
   about a specific app's status, health, logs, or issues. Defaults to the
   app miren resolves from the current directory if no app is specified.
 tools: Bash(miren app *), Bash(miren doctor *), Bash(miren logs *), Bash(miren sandbox list), Bash(miren whoami), Bash(miren whoami *), Bash(miren help *), Bash(which miren), Bash(command -v miren), Bash(grep *), Bash(head *), Bash(tail *)
+allowed-tools: Bash(miren app *), Bash(miren doctor *), Bash(miren logs *), Bash(miren sandbox list), Bash(miren whoami), Bash(miren whoami *), Bash(miren help *), Bash(which miren), Bash(command -v miren), Bash(grep *), Bash(head *), Bash(tail *)
 ---
 
 # Miren App Health Agent

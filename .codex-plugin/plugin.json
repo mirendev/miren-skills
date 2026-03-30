@@ -1,0 +1,10 @@
+{
+  "name": "miren",
+  "version": "1.1.0",
+  "description": "Miren CLI skills for Codex - manage miren workflows and operations",
+  "author": {
+    "name": "Miren"
+  },
+  "license": "MIT",
+  "skills": "./.agents/skills/"
+}
