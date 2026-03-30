@@ -3,10 +3,12 @@
   "owner": {
     "name": "mirendev"
   },
+  "description": "Skills and agents to interact with Miren",
   "plugins": [
     {
       "name": "miren",
-      "source": "./plugins/miren"
+      "source": "./plugins/miren",
+      "description": "Adds skills and agents to interact with Miren"
     }
   ]
 }
