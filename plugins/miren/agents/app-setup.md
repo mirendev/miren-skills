@@ -225,6 +225,13 @@ Multi-port services (`[[services.<name>.ports]]`):
 - `sensitive` (bool): Mask in CLI/logs
 - `description` (string): Human-readable explanation
 
+**Addons (`[addons.<name>]`):**
+Declares managed backing services (databases, caches, message brokers). Provisioned automatically on deploy. Miren injects connection credentials as environment variables before starting the app.
+- `variant` (string): Addon variant (e.g. `small`, `shared`) — defaults to the addon's default
+- `version` (string): Software version tag — defaults to the addon's default
+
+Use `miren addon list-available` and `miren addon variants <name>` to discover options.
+
 #### How to generate app.toml
 
 Use `AskUserQuestion` to confirm key decisions:
@@ -256,16 +263,47 @@ command = "npm run worker"
 [services.worker.concurrency]
 mode = "fixed"
 num_instances = 1
+
+[addons.miren-postgresql]
+variant = "small"
 ```
 
-### 4.3 Configure databases
+### 4.3 Configure databases and services
 
-If the app requires a database, use `AskUserQuestion` to ask:
+If the app requires a database or service (Redis, RabbitMQ, etc.), use `AskUserQuestion` to ask:
 
-- Whether the database should run locally on Miren or connect to an external hosted instance
-- For local databases, confirm the database type detected from source analysis
+- Whether to use a **Miren addon** (managed by the platform) or connect to an external hosted instance
+- For addons, confirm the type and variant detected from source analysis
 
-For local databases, use the built-in `/miren/data/local` path for data storage rather than configuring separate disks. This path is a persistent local volume that Miren provides automatically.
+#### Using Miren addons (recommended)
+
+Declare addons in `.miren/app.toml`. They are provisioned automatically on deploy, and Miren injects connection credentials as environment variables before starting the app.
+
+```toml
+[addons.miren-postgresql]
+variant = "small"
+version = "16"
+```
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `variant` | string | Addon variant (e.g. `small`, `shared`) — defaults to the addon's default |
+| `version` | string | Software version tag — defaults to the addon's default |
+
+To discover available addons and their variants:
+
+```bash
+miren addon list-available
+miren addon variants <addon-name>
+```
+
+After deploying, run `miren env list` to see the environment variables the addon injected.
+
+**Do NOT manually set env vars that addons provide.** Always run `miren env list` after deploy to confirm what's set, and skip those variables during env var setup.
+
+#### Using local databases (without addons)
+
+For local databases that aren't managed by addons, use the built-in `/miren/data/local` path for data storage rather than configuring separate disks. This path is a persistent local volume that Miren provides automatically.
 
 When configuring database connection strings, point data directories to `/miren/data/local`. For example:
 - **PostgreSQL**: set `PGDATA=/miren/data/local/postgres`
@@ -278,9 +316,17 @@ Do NOT set up separate disks or disk entities for database storage — `/miren/d
 
 ### 4.4 Set environment variables
 
-Group env vars by category and use `AskUserQuestion` to walk the user through them:
+Before asking the user about env vars, check which variables are already set by addons:
 
-1. **Database connection**: Ask whether the user has an existing connection string or needs one generated for a local database. Provide the expected format as an option description.
+```bash
+miren env list
+```
+
+**Skip any env vars that addons have already provided.** Only ask the user about variables that still need values.
+
+Group the remaining env vars by category and use `AskUserQuestion` to walk the user through them:
+
+1. **Database/service connections**: Only ask about connection strings that are NOT provided by an attached addon. If an addon covers it, confirm that the variable is set and move on.
 
 2. **API keys and service credentials**: For each external service detected, ask whether the user has the credential ready, wants to skip it for now, or doesn't need the service. Provide guidance on where to obtain each key in the option descriptions.
 
@@ -305,8 +351,58 @@ Also add env var declarations to `app.toml` as `[[env]]` entries with `required`
 When finished, present a summary of what was configured:
 - The app name and cluster
 - Services defined in `app.toml`
-- Environment variables set
+- Addons attached and the env vars they provide
+- Environment variables set manually
 - Any remaining setup the user needs to do before deploying (routes, DNS, etc.)
+
+## Phase 5: Verify & Debug
+
+After setup is complete and the app has been deployed, verify it's running and help debug any issues.
+
+### 5.1 Check app status
+
+```bash
+miren app status
+```
+
+If the app is healthy, confirm to the user and wrap up. If not, proceed to debugging.
+
+### 5.2 Check logs
+
+When the app isn't starting or is crashing, logs are the primary debugging tool:
+
+```bash
+# App runtime logs — shows crash messages, missing env vars, port binding failures
+miren logs
+
+# Filter for errors specifically
+miren logs -g error
+
+# Build logs — shows dependency install failures, compile errors
+miren logs build
+```
+
+### 5.3 Common failure patterns
+
+| Symptom | Where to look | Fix |
+|---------|---------------|-----|
+| "env var X not set" or similar | `miren logs` | Set the missing var with `miren env set -e KEY=VALUE` |
+| App crashes immediately on start | `miren logs` | Check the start command in `app.toml`, verify env vars |
+| Build fails | `miren logs build` | Check dependencies, runtime version in `app.toml` |
+| Database connection refused | `miren logs -g "connection"` | Verify addon is attached (`miren addon list`) and `DATABASE_URL` is set (`miren env list`) |
+| Port binding error | `miren logs -g "port"` | Ensure the `port` in `app.toml` matches what the app listens on |
+| Migration failure | `miren logs` | Check the `post_import` command in `app.toml` |
+
+### 5.4 Verify addon connectivity
+
+If the app uses addons, confirm they're attached and contributing env vars:
+
+```bash
+miren addon list
+miren env list
+```
+
+Cross-reference the app's expected env vars against what's actually set. Missing addon env vars usually mean the addon wasn't attached or failed to provision.
 
 ## Guidelines
 

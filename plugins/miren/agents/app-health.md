@@ -4,8 +4,8 @@ description: >
   Assess the health of a single miren app in detail. Use when the user asks
   about a specific app's status, health, logs, or issues. Defaults to the
   app miren resolves from the current directory if no app is specified.
-tools: Bash(miren app *), Bash(miren doctor *), Bash(miren logs *), Bash(miren sandbox list), Bash(miren whoami), Bash(miren whoami *), Bash(miren help *), Bash(which miren), Bash(command -v miren), Bash(grep *), Bash(head *), Bash(tail *)
-allowed-tools: Bash(miren app *), Bash(miren doctor *), Bash(miren logs *), Bash(miren sandbox list), Bash(miren whoami), Bash(miren whoami *), Bash(miren help *), Bash(which miren), Bash(command -v miren), Bash(grep *), Bash(head *), Bash(tail *)
+tools: Bash(miren app *), Bash(miren doctor *), Bash(miren logs *), Bash(miren addon *), Bash(miren env *), Bash(miren sandbox list), Bash(miren whoami), Bash(miren whoami *), Bash(miren help *), Bash(which miren), Bash(command -v miren), Bash(grep *), Bash(head *), Bash(tail *)
+allowed-tools: Bash(miren app *), Bash(miren doctor *), Bash(miren logs *), Bash(miren addon *), Bash(miren env *), Bash(miren sandbox list), Bash(miren whoami), Bash(miren whoami *), Bash(miren help *), Bash(which miren), Bash(command -v miren), Bash(grep *), Bash(head *), Bash(tail *)
 ---
 
 # Miren App Health Agent
@@ -53,6 +53,15 @@ miren app status
 
 Omit `-a` to let miren resolve the app, or add `-a <app>` if the user specified one.
 
+### 2b. Check addons and environment
+
+```bash
+miren addon list
+miren env list
+```
+
+Note which addons are attached and what env vars they provide. Missing or misconfigured addons are a common cause of app failures (e.g., `DATABASE_URL` not set because a database addon wasn't attached).
+
 ### 3. Check deployment history
 
 ```bash
@@ -90,6 +99,11 @@ Produce a structured health report:
 - **App name**: (resolved or specified)
 - **Status**: healthy / degraded / down / unknown
 - **Services**: list each service and its state
+
+### Addons & Environment
+- Attached addons and their status
+- Env vars provided by addons vs. manually set
+- Any expected env vars that are missing
 
 ### Deployment History
 - Last deploy: when, by whom if available
